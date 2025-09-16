@@ -271,3 +271,6 @@ paket-files/
 
 # for dotnet-tools.json
 .config
+Il2CppInspector.Common/Properties/launchSettings.json
+Il2CppInspector.Redux.GUI.UI/src-tauri/Cargo.toml
+package-lock.json

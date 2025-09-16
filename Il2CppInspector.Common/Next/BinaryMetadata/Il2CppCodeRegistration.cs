@@ -7,18 +7,21 @@ using InvokerMethod = Il2CppMethodPointer;
 [VersionedStruct]
 public partial record struct Il2CppCodeRegistration
 {
+    #region
     [NativeInteger]
     [VersionCondition(LessThan = "24.1")]
     public uint MethodPointersCount;
 
     [VersionCondition(LessThan = "24.1")]
     public Pointer<Il2CppMethodPointer> MethodPointers;
+    #endregion
 
     [NativeInteger]
     public uint ReversePInvokeWrapperCount;
 
     public Pointer<Il2CppMethodPointer> ReversePInvokeWrappers;
 
+    #region
     [NativeInteger]
     [VersionCondition(LessThan = "22.0")]
     public uint DelegateWrappersFromManagedToNativeCount;
@@ -32,6 +35,7 @@ public partial record struct Il2CppCodeRegistration
 
     [VersionCondition(LessThan = "22.0")]
     public Pointer<Il2CppMethodPointer> MarshalingFunctions;
+    
 
     [NativeInteger]
     [VersionCondition(GreaterThan = "21.0", LessThan = "22.0")]
@@ -39,14 +43,13 @@ public partial record struct Il2CppCodeRegistration
 
     [VersionCondition(GreaterThan = "21.0", LessThan = "22.0")]
     public Pointer<Il2CppMethodPointer> CcwMarshalingFunctions;
+    #endregion
 
     [NativeInteger]
     public uint GenericMethodPointersCount;
 
     public Pointer<Il2CppMethodPointer> GenericMethodPointers;
 
-    [VersionCondition(EqualTo = "24.5")]
-    [VersionCondition(GreaterThan = "27.1")]
     public Pointer<Il2CppMethodPointer> GenericAdjustorThunks;
 
     [NativeInteger]
@@ -54,6 +57,7 @@ public partial record struct Il2CppCodeRegistration
 
     public Pointer<InvokerMethod> InvokerPointers;
 
+    #region
     [NativeInteger]
     [VersionCondition(LessThan = "24.5")]
     public int CustomAttributeCount;
@@ -71,46 +75,37 @@ public partial record struct Il2CppCodeRegistration
     [NativeInteger]
     [VersionCondition(GreaterThan = "22.0", LessThan = "27.2")]
     [VersionCondition(EqualTo = "29.0", IncludingTag = "")]
-    [VersionCondition(EqualTo = "31.0", IncludingTag = "")]
     public int UnresolvedVirtualCallCount;
+    #endregion
 
     [NativeInteger]
-    [VersionCondition(EqualTo = "29.0", IncludingTag = "2022"), VersionCondition(EqualTo = "31.0", IncludingTag = "2022")]
-    [VersionCondition(EqualTo = "29.0", IncludingTag = "2023"), VersionCondition(EqualTo = "31.0", IncludingTag = "2023")]
-    [VersionCondition(GreaterThan = "35.0")]
     public uint UnresolvedIndirectCallCount; // UnresolvedVirtualCallCount pre 29.1
 
-    [VersionCondition(GreaterThan = "22.0")]
     public Pointer<Il2CppMethodPointer> UnresolvedVirtualCallPointers;
-
-    [VersionCondition(EqualTo = "29.0", IncludingTag = "2022"), VersionCondition(EqualTo = "31.0", IncludingTag = "2022")]
-    [VersionCondition(EqualTo = "29.0", IncludingTag = "2023"), VersionCondition(EqualTo = "31.0", IncludingTag = "2023")]
+        
+    #region
+    [VersionCondition(EqualTo = "29.0", IncludingTag = "2022")]
+    [VersionCondition(EqualTo = "29.0", IncludingTag = "2023")]
     [VersionCondition(GreaterThan = "35.0")]
     public Pointer<Il2CppMethodPointer> UnresolvedInstanceCallWrappers;
+    #endregion
 
-    [VersionCondition(EqualTo = "29.0", IncludingTag = "2022"), VersionCondition(EqualTo = "31.0", IncludingTag = "2022")]
-    [VersionCondition(EqualTo = "29.0", IncludingTag = "2023"), VersionCondition(EqualTo = "31.0", IncludingTag = "2023")]
-    [VersionCondition(GreaterThan = "35.0")]
+    public Pointer<Il2CppMethodPointer> UnresolvedInstanceCallPointers;
+
     public Pointer<Il2CppMethodPointer> UnresolvedStaticCallPointers;
 
     [NativeInteger]
-    [VersionCondition(GreaterThan = "23.0")]
     public uint InteropDataCount;
 
-    [VersionCondition(GreaterThan = "23.0")]
     public Pointer<Il2CppInteropData> InteropData;
 
     [NativeInteger]
-    [VersionCondition(GreaterThan = "24.3")]
     public uint WindowsRuntimeFactoryCount;
 
-    [VersionCondition(GreaterThan = "24.3")]
     public Pointer<Il2CppWindowsRuntimeFactoryTableEntry> WindowsRuntimeFactoryTable;
 
     [NativeInteger]
-    [VersionCondition(GreaterThan = "24.2")]
     public uint CodeGenModulesCount;
 
-    [VersionCondition(GreaterThan = "24.2")]
     public Pointer<Pointer<Il2CppCodeGenModule>> CodeGenModules;
 }
